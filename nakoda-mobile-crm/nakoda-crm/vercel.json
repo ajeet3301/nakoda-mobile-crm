@@ -1,0 +1,19 @@
+{
+  "buildCommand": "next build",
+  "devCommand": "next dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "regions": ["bom1"],
+  "env": {
+    "MONGODB_URI": "@mongodb_uri",
+    "OPENAI_API_KEY": "@openai_api_key",
+    "WHATSAPP_PHONE_NUMBER_ID": "@whatsapp_phone_number_id",
+    "WHATSAPP_ACCESS_TOKEN": "@whatsapp_access_token",
+    "WHATSAPP_VERIFY_TOKEN": "@whatsapp_verify_token",
+    "JWT_SECRET": "@jwt_secret",
+    "SMTP_USER": "@smtp_user",
+    "SMTP_PASS": "@smtp_pass",
+    "CATALOG_PDF_URL": "@catalog_pdf_url",
+    "ADMIN_EMAIL": "@admin_email"
+  }
+}

@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 60% 98%;
+    --foreground: 0 0% 17%;
+    --card: 30 50% 99%;
+    --card-foreground: 0 0% 17%;
+    --popover: 30 50% 99%;
+    --popover-foreground: 0 0% 17%;
+    --primary: 0 100% 27%;
+    --primary-foreground: 30 60% 98%;
+    --secondary: 30 20% 92%;
+    --secondary-foreground: 0 0% 17%;
+    --muted: 30 20% 94%;
+    --muted-foreground: 25 10% 55%;
+    --accent: 40 55% 54%;
+    --accent-foreground: 0 0% 17%;
+    --destructive: 0 85% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 0 100% 27%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .nakoda-card {
+    @apply bg-white rounded-2xl shadow-sm border border-nakoda-cream-dark p-6;
+  }
+
+  .nakoda-btn-primary {
+    @apply bg-nakoda-gradient text-white font-semibold px-5 py-2.5 rounded-xl
+           hover:opacity-90 active:scale-95 transition-all duration-150
+           shadow-md hover:shadow-lg;
+  }
+
+  .nakoda-btn-ghost {
+    @apply bg-transparent text-nakoda-red border border-nakoda-red/30 font-medium px-5 py-2.5 rounded-xl
+           hover:bg-nakoda-red/5 active:scale-95 transition-all duration-150;
+  }
+
+  .temp-hot {
+    @apply bg-red-50 border-red-200 text-nakoda-red;
+  }
+
+  .temp-warm {
+    @apply bg-amber-50 border-amber-200 text-amber-700;
+  }
+
+  .temp-cold {
+    @apply bg-blue-50 border-blue-200 text-blue-700;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-white/70 hover:text-white
+           hover:bg-white/10 transition-all duration-150 cursor-pointer;
+  }
+
+  .sidebar-link.active {
+    @apply bg-white/15 text-white;
+  }
+
+  .chat-bubble-in {
+    @apply bg-white rounded-2xl rounded-tl-sm shadow-sm px-4 py-2.5 max-w-[75%] text-sm leading-relaxed;
+  }
+
+  .chat-bubble-out {
+    @apply bg-nakoda-red text-white rounded-2xl rounded-tr-sm shadow-sm px-4 py-2.5 max-w-[75%] text-sm leading-relaxed;
+  }
+
+  .chat-bubble-bot {
+    @apply bg-nakoda-wine text-white rounded-2xl rounded-tl-sm shadow-sm px-4 py-2.5 max-w-[75%] text-sm leading-relaxed;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(139, 0, 0, 0.2) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(139, 0, 0, 0.25);
+    border-radius: 4px;
+  }
+
+  .glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #8B0000, #C9A84C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.35s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.3s ease-out forwards;
+}
+
+/* Stagger children */
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
